@@ -1,0 +1,52 @@
+[
+  {
+    "question": "A candidate is found with a mobile phone during the exam. What should the invigilator do first?",
+    "options": ["Ignore it if it is switched off", "Confiscate it and report the incident as per rules", "Ask the candidate to leave immediately without a report", "Allow it if the candidate promises not to use it"],
+    "answer": "B"
+  },
+  {
+    "question": "When should question papers be opened in the examination hall?",
+    "options": ["The night before the exam", "Whenever the invigilator arrives", "At the stated time, in front of candidates or witnesses", "After the first candidate finishes"],
+    "answer": "C"
+  },
+  {
+    "question": "What is the main purpose of a seating plan?",
+    "options": ["To make the hall look organized", "To prevent copying and help identify candidates", "To reduce the number of invigilators needed", "To let friends sit together"],
+    "answer": "B"
+  },
+  {
+    "question": "A candidate arrives 40 minutes late. The rules allow entry only within 30 minutes. What should you do?",
+    "options": ["Allow entry and give extra time", "Deny entry and record it according to the rules", "Let them in without recording it", "Give them the paper to take home"],
+    "answer": "B"
+  },
+  {
+    "question": "Which of these is the invigilator's responsibility at the end of the exam?",
+    "options": ["Grading the answer sheets", "Collecting and counting all answer sheets before candidates leave", "Discussing the answers with candidates", "Leaving the hall first"],
+    "answer": "B"
+  },
+  {
+    "question": "During the exam, an invigilator should mostly:",
+    "options": ["Sit and use their phone", "Move around the hall and stay alert", "Help candidates answer difficult questions", "Stay outside the hall"],
+    "answer": "B"
+  },
+  {
+    "question": "A candidate falls ill during the exam. What is the correct action?",
+    "options": ["Ignore it until the exam ends", "Provide help, inform the controller and record the time", "Cancel the exam for everyone", "Let them take the paper home"],
+    "answer": "B"
+  },
+  {
+    "question": "How should you verify a candidate's identity?",
+    "options": ["Ask their friend", "Match their CNIC/admit card and photo with the attendance sheet", "Trust them without checking", "Check their phone"],
+    "answer": "B"
+  },
+  {
+    "question": "What should an invigilator do if they find a printing error in the question paper?",
+    "options": ["Correct it on their own guess", "Report it to the exam controller and follow official instructions", "Tell candidates to skip the exam", "Ignore it"],
+    "answer": "B"
+  },
+  {
+    "question": "Which behavior best shows invigilator integrity?",
+    "options": ["Helping a relative in the hall", "Treating all candidates equally and following rules strictly", "Leaving early when the hall is quiet", "Allowing talking if it is quiet"],
+    "answer": "B"
+  }
+]

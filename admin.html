@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Examination Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">IRT</div>
+        <div>
+          <div class="brand-title">Exam Control Panel</div>
+        </div>
+      </div>
+      <div class="session hidden" id="adminMeta">
+        <div class="session-cell cand"><span class="lbl">Signed in</span><b id="adminEmail"></b></div>
+        <div class="session-cell"><button class="btn small" id="logoutBtn">Sign out</button></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice error hidden" id="configBanner">
+      Firebase is not configured. Open <code>js/firebase-config.js</code> and add your project settings.
+    </div>
+
+    <section id="loginView" class="panel narrow form-panel">
+      <h2 class="panel-title">Administrator sign in</h2>
+      <form id="loginForm">
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="username"></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" required autocomplete="current-password"></div>
+        <p class="error" id="loginError" role="alert"></p>
+        <button class="btn primary block" type="submit">Sign in</button>
+      </form>
+      <p class="fine">Restricted area. Sessions sign out automatically after 30 minutes of inactivity.</p>
+    </section>
+
+    <section id="dashView" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="results">Results</button>
+        <button class="tab" data-tab="questions">Question bank</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </nav>
+
+      <div class="tabpanel" id="tab-results">
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <div class="toolbar">
+            <input id="search" placeholder="Search by name, CNIC or email">
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="submitted">Submitted</option>
+              <option value="terminated">Terminated</option>
+              <option value="in_progress">In progress</option>
+              <option value="expired">Expired</option>
+            </select>
+            <span class="spacer"></span>
+            <button class="btn" id="refreshBtn">Refresh</button>
+            <button class="btn primary" id="csvBtn">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr>
+                <th>Candidate</th><th>CNIC</th><th>Status</th><th>Started</th><th>Duration</th>
+                <th>Score</th><th title="Major violations (count toward the limit)">Warnings</th>
+                <th title="Minor flags">Flags</th><th title="Share of exam time with eyes or head away from screen">Looking away</th><th></th>
+              </tr></thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p class="fine" id="resultsNote"></p>
+        </div>
+      </div>
+
+      <div class="tabpanel hidden" id="tab-questions">
+        <div class="grid2">
+          <div class="panel">
+            <h2 class="panel-title">Import questions</h2>
+            <p class="muted">Upload a <b>.json</b> or <b>.csv</b> file, or paste its contents below. Importing <b>replaces</b> the entire question bank.</p>
+            <input type="file" id="qFile" accept=".json,.csv,application/json,text/csv">
+            <textarea id="qText" rows="10" placeholder='[{"question":"...","options":["...","...","...","..."],"answer":"B"}]' style="margin-top:10px"></textarea>
+            <p class="error" id="qError"></p>
+            <p class="success" id="qOk"></p>
+            <div class="row">
+              <button class="btn primary" id="importBtn">Replace question bank</button>
+              <button class="btn danger-outline" id="clearQBtn">Delete all questions</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Question bank <span class="muted" id="qCount"></span></h2>
+            <ol class="qlist" id="qList"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel hidden" id="tab-settings">
+        <div class="panel narrow form-panel">
+          <h2 class="panel-title">Examination settings</h2>
+          <form id="settingsForm">
+            <div class="field"><label for="sTitle">Examination title</label><input id="sTitle" maxlength="100" required></div>
+            <div class="field"><label for="sDuration">Duration (minutes)</label><input id="sDuration" type="number" min="1" max="600" required></div>
+            <div class="field"><label for="sWarn">Warnings allowed before automatic termination</label><input id="sWarn" type="number" min="1" max="50" required></div>
+            <label class="check"><input type="checkbox" id="sShuffleQ"><span>Shuffle question order for each candidate</span></label>
+            <label class="check"><input type="checkbox" id="sShuffleO"><span>Shuffle answer options for each candidate</span></label>
+            <label class="check"><input type="checkbox" id="sActive"><span><b>Portal open</b>: candidates can start the examination</span></label>
+            <p class="error" id="sError"></p>
+            <p class="success" id="sOk"></p>
+            <button class="btn primary block" type="submit">Save settings</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="detailModal">
+    <div class="dialog wide" role="dialog" aria-modal="true">
+      <div class="dialog-head"><span id="detailTitle">Candidate report</span><button class="x" id="detailClose" aria-label="Close">×</button></div>
+      <div class="dialog-body" id="detailBody"></div>
+    </div>
+  </div>
+  <div class="loading hidden" id="loading"><div class="spinner"></div><p id="loadingText">Loading…</p></div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

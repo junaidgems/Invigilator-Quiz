@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invigilator Recruitment Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">IRT</div>
+        <div>
+          <div class="brand-title" id="examTitle">Invigilator Recruitment Test</div>
+        </div>
+      </div>
+      <div class="session hidden" id="sessionBar">
+        <div class="session-cell cand">
+          <span class="lbl">Candidate</span>
+          <b id="hdrName"></b>
+          <span class="mono" id="hdrCnic"></span>
+        </div>
+        <div class="session-cell" id="warnBox">
+          <span class="lbl">Warnings</span>
+          <b class="mono"><span id="warnCount">0</span> / <span id="warnMax">5</span></b>
+        </div>
+        <div class="session-cell timer" id="timerBox">
+          <span class="lbl">Time remaining</span>
+          <b class="mono" id="timer">--:--</b>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="Progress">
+    <ol>
+      <li data-step="1"><span>1</span>Details</li>
+      <li data-step="2"><span>2</span>System check</li>
+      <li data-step="3"><span>3</span>Examination</li>
+      <li data-step="4"><span>4</span>Submission</li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="notice error hidden" id="configBanner">
+      Firebase is not configured. Open <code>js/firebase-config.js</code> and add your project settings.
+    </div>
+
+    <!-- 1. Candidate details -->
+    <section id="screen-signin" class="screen">
+      <div class="auth-wrap">
+        <div class="auth-intro">
+          <h1 id="infoTitle">Invigilator Recruitment Test</h1>
+          <p>Online examination with live proctoring</p>
+          <div class="chips">
+            <div class="chip"><span>Questions</span><b id="infoQ">–</b></div>
+            <div class="chip"><span>Duration</span><b id="infoTime">–</b></div>
+            <div class="chip"><span>Warnings</span><b id="infoWarn">–</b></div>
+            <div class="chip"><span>Status</span><b id="infoStatus">–</b></div>
+          </div>
+        </div>
+
+        <div class="panel auth-card">
+          <h2 class="card-title">Candidate login</h2>
+          <p class="muted card-sub">Enter your details exactly as on your CNIC.</p>
+          <form id="signinForm" novalidate autocomplete="on">
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" required maxlength="80" autocomplete="name" placeholder="e.g. Ali Raza">
+            </div>
+            <div class="field">
+              <label for="fCnic">CNIC number</label>
+              <input id="fCnic" class="mono" required inputmode="numeric" maxlength="15" placeholder="00000-0000000-0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fEmail">Email address</label>
+              <input id="fEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <label class="check">
+              <input type="checkbox" id="fConsent">
+              <span>I agree to camera, microphone and eye-movement monitoring during the exam.</span>
+            </label>
+            <p class="error" id="signinError" role="alert"></p>
+            <button class="btn primary block" id="signinBtn" type="submit">Continue</button>
+          </form>
+          <p class="fine center">Laptop with webcam &amp; mic · Chrome or Edge · Quiet room · One attempt per CNIC</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. System check -->
+    <section id="screen-precheck" class="screen hidden">
+      <div class="check-grid">
+        <div class="panel">
+          <h2 class="panel-title">Camera preview</h2>
+          <div class="cam-box" id="precheckCamSlot">
+            <span class="cam-tag" id="preFaceTag">Starting camera…</span>
+          </div>
+          <div class="mic-row">
+            <span>Microphone level</span>
+            <div class="meter"><span id="micLevel"></span></div>
+          </div>
+          <p class="fine">Sit at arm's length, facing the screen, with light in front of you.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">System check</h2>
+          <table class="checklist">
+            <tbody>
+              <tr data-check="camera"><td>Webcam access</td><td class="st">Pending</td></tr>
+              <tr data-check="mic"><td>Microphone access</td><td class="st">Pending</td></tr>
+              <tr data-check="face"><td>Single face in frame</td><td class="st">Pending</td></tr>
+              <tr data-check="calibration"><td>Eye-tracking calibration</td><td class="st">Pending</td></tr>
+              <tr data-check="fullscreen"><td>Full-screen support</td><td class="st">Pending</td></tr>
+              <tr data-check="screen"><td>Single display</td><td class="st">Pending</td></tr>
+            </tbody>
+          </table>
+          <div class="calib-row">
+            <p>Look at a dot for 3 seconds so we can track your eyes accurately.</p>
+            <button class="btn" id="calibBtn" disabled>Calibrate</button>
+          </div>
+          <p class="error" id="precheckError" role="alert"></p>
+
+          <h3 class="sub">Rules</h3>
+          <ul class="rules">
+            <li>Stay in full-screen. Don't switch tabs or apps.</li>
+            <li>Keep your face visible and eyes on the screen. Be alone.</li>
+            <li>Copy, paste, screenshots and shortcuts are blocked.</li>
+            <li>Each violation is a warning. At the limit, the exam ends.</li>
+          </ul>
+          <label class="check">
+            <input type="checkbox" id="rulesAck">
+            <span>I have read the rules.</span>
+          </label>
+          <button class="btn primary block" id="startBtn" disabled>Start examination</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Examination -->
+    <section id="screen-exam" class="screen hidden noselect">
+      <div class="cbt">
+        <div class="qpanel">
+          <div class="qbar">
+            <span class="qnum" id="qIndex">Question 1</span>
+            <span class="qof" id="qOf"></span>
+            <span class="spacer"></span>
+            <span class="tag marked hidden" id="markedTag">Marked for review</span>
+          </div>
+          <div class="qbody">
+            <div class="wm" id="watermark" aria-hidden="true"></div>
+            <p class="qtext" id="qText"></p>
+            <div class="options" id="qOptions" role="radiogroup"></div>
+          </div>
+          <div class="qfoot">
+            <div class="grp">
+              <button class="btn" id="markBtn">Mark for review &amp; next</button>
+              <button class="btn ghost" id="clearBtn">Clear response</button>
+            </div>
+            <div class="grp">
+              <button class="btn" id="prevBtn">Previous</button>
+              <button class="btn primary" id="nextBtn">Save &amp; next</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="panel tight">
+            <div class="cam-box small" id="examCamSlot">
+              <span class="rec"><i></i>REC</span>
+            </div>
+            <div class="monitor" id="faceStatus">Monitoring</div>
+          </div>
+          <div class="panel tight">
+            <div class="side-title">Question palette</div>
+            <div class="palette" id="palette"></div>
+            <ul class="legend">
+              <li><i class="k answered"></i>Answered<b id="cAnswered">0</b></li>
+              <li><i class="k notanswered"></i>Not answered<b id="cNot">0</b></li>
+              <li><i class="k marked"></i>Marked<b id="cMarked">0</b></li>
+              <li><i class="k"></i>Not visited<b id="cNotVisited">0</b></li>
+            </ul>
+            <div class="savestate" id="saveState"></div>
+            <button class="btn danger block" id="submitBtn">Submit examination</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Submission -->
+    <section id="screen-done" class="screen hidden">
+      <div class="panel slip">
+        <div class="slip-head" id="doneHead">
+          <span class="slip-kicker">Acknowledgement</span>
+          <h2 id="doneTitle">Submission received</h2>
+        </div>
+        <p id="doneText"></p>
+        <table class="kv" id="doneTable"></table>
+        <p class="fine">You may now close this window. Please note your reference number for any correspondence.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">For technical assistance during the examination, contact the invigilation team.</footer>
+
+  <video id="cam" autoplay muted playsinline></video>
+
+  <div class="calib hidden" id="calib">
+    <div class="calib-dot"></div>
+    <p>Look directly at the dot. Keep your head still.</p>
+    <div class="calib-bar"><span id="calibProgress"></span></div>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="dialog-head" id="modalHead"><span id="modalTitle"></span></div>
+      <div class="dialog-body">
+        <p id="modalText"></p>
+        <div id="modalExtra"></div>
+      </div>
+      <div class="dialog-foot" id="modalActions"></div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <div class="loading hidden" id="loading"><div class="spinner"></div><p id="loadingText">Loading…</p></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

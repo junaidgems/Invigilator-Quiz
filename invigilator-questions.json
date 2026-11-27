@@ -1,0 +1,152 @@
+[
+  {
+    "question": "What is the PRIMARY duty of an invigilator in an examination hall?",
+    "options": ["To teach candidates difficult topics", "To ensure the exam is conducted fairly and according to the rules", "To check the answer sheets", "To prepare the question paper"],
+    "answer": "B"
+  },
+  {
+    "question": "How early should an invigilator normally reach the examination centre?",
+    "options": ["Exactly at the start time", "10 minutes after the exam starts", "At least 30 minutes before the exam starts", "Only when called by the controller"],
+    "answer": "C"
+  },
+  {
+    "question": "Which documents are usually checked to verify a candidate's identity?",
+    "options": ["Roll number slip / admit card and CNIC or B-Form", "Mobile phone and wallet", "Library card only", "No document is needed"],
+    "answer": "A"
+  },
+  {
+    "question": "A candidate's photo on the roll number slip does not match their face. What should the invigilator do?",
+    "options": ["Ignore it, photos often look different", "Send the candidate home without informing anyone", "Allow them and say nothing", "Stop them, verify further and report to the centre superintendent"],
+    "answer": "D"
+  },
+  {
+    "question": "The sealed packet of question papers should be opened:",
+    "options": ["The day before the exam", "At the fixed time, in the presence of witnesses/candidates as per rules", "Whenever the invigilator feels like it", "By any candidate"],
+    "answer": "B"
+  },
+  {
+    "question": "You find that the seal of a question paper packet is already broken. What is the correct action?",
+    "options": ["Distribute the papers quickly", "Hide the packet", "Do not use it; report immediately to the superintendent and record it", "Re-seal it with tape"],
+    "answer": "C"
+  },
+  {
+    "question": "A candidate is caught copying from a hidden paper (cheat sheet). What should be done?",
+    "options": ["Take the material, follow the Unfair Means (UFM) procedure and make a written report", "Tear up the paper and forget it", "Shout at the candidate in front of everyone", "Allow them to continue if they apologise"],
+    "answer": "A"
+  },
+  {
+    "question": "Which of the following is generally NOT allowed in the examination hall?",
+    "options": ["Pen and pencil", "Roll number slip", "Mobile phones and smart watches", "Transparent geometry box"],
+    "answer": "C"
+  },
+  {
+    "question": "During the exam, the best place for an invigilator is:",
+    "options": ["Sitting at the desk reading a newspaper", "Outside the hall talking to colleagues", "In one corner the whole time", "Moving around the hall and keeping all candidates in view"],
+    "answer": "D"
+  },
+  {
+    "question": "A candidate asks the invigilator to explain the meaning of a question. The invigilator should:",
+    "options": ["Explain the answer", "Politely refuse; only report printing errors to the superintendent", "Ask another candidate to explain", "Tell them to skip it and give marks anyway"],
+    "answer": "B"
+  },
+  {
+    "question": "You notice a printing mistake in the question paper. What is the correct action?",
+    "options": ["Correct it yourself according to your knowledge", "Tell candidates to ignore the paper", "Report it to the superintendent/controller and announce only official instructions", "Cancel the exam yourself"],
+    "answer": "C"
+  },
+  {
+    "question": "A candidate needs to use the washroom during the exam. What should happen?",
+    "options": ["They may go alone and take their paper", "They must leave their paper, be escorted/monitored, and time out-in should be noted", "They are never allowed to go", "Another candidate goes with them"],
+    "answer": "B"
+  },
+  {
+    "question": "A candidate faints during the paper. What should you do FIRST?",
+    "options": ["Give first aid / call medical help and inform the superintendent", "Continue invigilating and ignore it", "Collect their paper and mark them absent", "Ask other candidates to help while you watch"],
+    "answer": "A"
+  },
+  {
+    "question": "A relative of the invigilator is appearing in the same hall. What is the ethical action?",
+    "options": ["Help the relative quietly", "Inform the authorities and request a change of duty (conflict of interest)", "Seat the relative near the desk", "Say nothing"],
+    "answer": "B"
+  },
+  {
+    "question": "What is the purpose of the attendance sheet in the exam hall?",
+    "options": ["Only to count chairs", "To record who was present/absent and verify signatures of candidates", "To write the answers", "It has no purpose"],
+    "answer": "B"
+  },
+  {
+    "question": "When must the attendance of candidates be marked?",
+    "options": ["After the exam is over, from memory", "Never", "Only if the candidate asks", "During the exam, after verifying identity"],
+    "answer": "D"
+  },
+  {
+    "question": "When the time is over, what should the invigilator do?",
+    "options": ["Let candidates keep writing as long as they want", "Leave the hall immediately", "Announce time up, stop writing, and collect and count all answer sheets before anyone leaves", "Allow candidates to take answer sheets home"],
+    "answer": "C"
+  },
+  {
+    "question": "Why should invigilators give time announcements (e.g. '30 minutes remaining')?",
+    "options": ["To create pressure", "So candidates can manage their time; it is a standard practice", "It is not allowed", "Only for weak students"],
+    "answer": "B"
+  },
+  {
+    "question": "A candidate arrives after the allowed late-entry time. What should you do?",
+    "options": ["Follow the rules: refuse entry and record/report the case", "Allow entry and give extra time", "Allow entry without recording it", "Let them sit the next day's paper"],
+    "answer": "A"
+  },
+  {
+    "question": "What is 'Unfair Means' (UFM) in an examination?",
+    "options": ["Using a calculator when allowed", "Asking for extra answer sheets", "Any dishonest practice like copying, impersonation or using prohibited material", "Finishing the paper early"],
+    "answer": "C"
+  },
+  {
+    "question": "Impersonation in an exam means:",
+    "options": ["Writing in a different language", "A different person taking the exam in place of the real candidate", "Wearing a uniform", "Changing seats"],
+    "answer": "B"
+  },
+  {
+    "question": "Should an invigilator use a mobile phone during duty?",
+    "options": ["Yes, freely", "Only for games", "Yes, to take photos of the paper", "No, except for official emergencies as allowed by rules"],
+    "answer": "D"
+  },
+  {
+    "question": "A fire alarm goes off during the exam. What is the correct action?",
+    "options": ["Ask candidates to keep writing", "Evacuate candidates safely, keep papers secure as far as possible, and report the time and incident", "Lock the doors", "Let candidates take their phones and papers outside"],
+    "answer": "B"
+  },
+  {
+    "question": "Answer sheets that are spare, unused or damaged should be:",
+    "options": ["Thrown in the bin", "Given to candidates as souvenirs", "Counted and returned to the superintendent with a record", "Used as rough paper by the invigilator"],
+    "answer": "C"
+  },
+  {
+    "question": "Which quality is MOST important for an invigilator?",
+    "options": ["Honesty and impartiality", "Speaking loudly", "Being a subject expert", "Being friendly with candidates"],
+    "answer": "A"
+  },
+  {
+    "question": "A candidate is talking to the next candidate during the exam. What should the invigilator do first?",
+    "options": ["Ignore it", "Warn them firmly, and if it continues, follow the rules and report", "Cancel both papers immediately without warning", "Join the conversation"],
+    "answer": "B"
+  },
+  {
+    "question": "Why is a seating plan (roll numbers on desks) used?",
+    "options": ["To look organised for visitors", "So friends can sit together", "It wastes time", "To prevent copying and easily identify each candidate"],
+    "answer": "D"
+  },
+  {
+    "question": "Someone from outside offers you money to help a candidate. What should you do?",
+    "options": ["Accept it secretly", "Refuse and report it immediately to the authorities", "Negotiate a higher amount", "Ignore it but help a little"],
+    "answer": "B"
+  },
+  {
+    "question": "Before the paper starts, what should be checked on the candidates' desks and surroundings?",
+    "options": ["Nothing", "Only the chairs", "That there is no written material, notes, phones or prohibited items", "Only the fans and lights"],
+    "answer": "C"
+  },
+  {
+    "question": "After collecting the answer sheets, they should be:",
+    "options": ["Arranged roll-number-wise, counted, sealed/packed and handed over with a record", "Left on the desks", "Taken home by the invigilator", "Given to a candidate to deliver"],
+    "answer": "A"
+  }
+]

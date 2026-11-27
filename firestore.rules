@@ -1,0 +1,106 @@
+rules_version = '2';
+
+// Paste this whole file into Firebase Console -> Firestore Database -> Rules -> Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function exam() { return get(/databases/$(database)/documents/config/exam).data; }
+    function attempt(cnic) { return get(/databases/$(database)/documents/attempts/$(cnic)).data; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function serverTimeIfChanged(field) {
+      return !changed().hasAny([field]) || request.resource.data[field] == request.time;
+    }
+
+    // Admin list: create documents by hand in the console (doc id = admin's Auth UID).
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /config/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Questions are readable by signed-in candidates; correct answers are NOT stored here.
+    match /questions/{qid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Correct answers: admins only. Scoring happens on the admin page.
+    match /answerKeys/{qid} {
+      allow read, write: if isAdmin();
+    }
+
+    // One attempt per CNIC (document id = 13 CNIC digits).
+    match /attempts/{cnic} {
+      // A candidate may check an unused CNIC, or read their own attempt only.
+      allow get: if isAdmin()
+        || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
+      allow list: if isAdmin();
+
+      allow create: if signedIn()
+        && exam().active == true
+        && cnic.matches('^[0-9]{13}$')
+        && request.resource.data.keys().hasOnly(
+             ['uid','name','cnic','email','status','startedAt','lastSeen','answers','warnings','userAgent','screen'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.cnic == cnic
+        && request.resource.data.status == 'in_progress'
+        && request.resource.data.startedAt == request.time
+        && request.resource.data.lastSeen == request.time
+        && request.resource.data.warnings == 0
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() == 0
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 3 && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.userAgent is string && request.resource.data.userAgent.size() <= 300
+        && request.resource.data.screen is string && request.resource.data.screen.size() <= 200;
+
+      // Candidate updates: own attempt, still running, within time (+2 min grace),
+      // only progress fields, warnings can never go down, timestamps must be server time.
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'in_progress'
+        && request.time < resource.data.startedAt + duration.value(int(exam().durationMinutes) + 2, 'm')
+        && changed().hasOnly(['answers','status','warnings','lastSeen','submittedAt','endReason','stats'])
+        && request.resource.data.status in ['in_progress','submitted','terminated']
+        && request.resource.data.answers is map
+        && request.resource.data.answers.size() <= 500
+        && request.resource.data.warnings is int
+        && request.resource.data.warnings >= resource.data.warnings
+        && serverTimeIfChanged('lastSeen')
+        && serverTimeIfChanged('submittedAt')
+        && (!changed().hasAny(['endReason']) || (request.resource.data.endReason is string && request.resource.data.endReason.size() <= 200))
+        && (!changed().hasAny(['stats']) || (request.resource.data.stats is map && request.resource.data.stats.size() <= 12)));
+
+      allow delete: if isAdmin();
+
+      // Proctoring events. Candidates can add but never read, edit or delete them.
+      match /events/{eventId} {
+        allow read, delete: if isAdmin();
+        allow create: if signedIn()
+          && attempt(cnic).uid == request.auth.uid
+          && attempt(cnic).status == 'in_progress'
+          && request.resource.data.keys().hasOnly(['type','severity','message','at','snapshot','detail'])
+          && request.resource.data.at == request.time
+          && request.resource.data.type is string && request.resource.data.type.size() <= 40
+          && request.resource.data.severity in ['major','minor','info']
+          && request.resource.data.message is string && request.resource.data.message.size() <= 300
+          && (!('detail' in request.resource.data)
+              || (request.resource.data.detail is string && request.resource.data.detail.size() <= 300))
+          && (!('snapshot' in request.resource.data)
+              || (request.resource.data.snapshot is string
+                  && request.resource.data.snapshot.size() < 120000
+                  && request.resource.data.snapshot.matches('^data:image/jpeg;base64,.*')));
+      }
+    }
+  }
+}
